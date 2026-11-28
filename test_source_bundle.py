@@ -12,7 +12,7 @@ from source_bundle import read_bundle
 class BundleTests(unittest.TestCase):
     def test_reads_original(self):
         source, records = read_bundle("samples")
-        self.assertGreater(len(source.splitlines()), 3)
+        self.assertEqual(source.encode("utf-8"), Path("samples/lesson.txt").read_bytes())
         self.assertEqual(records, json.loads(Path("samples/records.json").read_bytes()))
 
     def test_rejects_changed_source(self):
