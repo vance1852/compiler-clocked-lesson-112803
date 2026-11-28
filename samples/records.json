@@ -1,0 +1,119 @@
+{
+  "clocks": {
+    "pad": [
+      250,
+      0
+    ],
+    "screen": [
+      1000,
+      250
+    ]
+  },
+  "caps": {
+    "small": {
+      "history": 2
+    },
+    "studio": {
+      "history": 12
+    }
+  },
+  "samples": [
+    [
+      0,
+      0
+    ],
+    [
+      250,
+      1
+    ],
+    [
+      500,
+      1
+    ],
+    [
+      750,
+      1
+    ],
+    [
+      1000,
+      0
+    ],
+    [
+      1250,
+      1
+    ],
+    [
+      2250,
+      1
+    ],
+    [
+      3250,
+      0
+    ]
+  ],
+  "control": [
+    [
+      "start",
+      0
+    ],
+    [
+      "pause",
+      1100
+    ],
+    [
+      "move",
+      "small",
+      "studio",
+      1500
+    ],
+    [
+      "resume",
+      1760
+    ]
+  ],
+  "presented": [
+    [
+      "screen",
+      250,
+      "once"
+    ],
+    [
+      "screen",
+      1250,
+      "cached"
+    ],
+    [
+      "screen",
+      2250,
+      "once"
+    ]
+  ],
+  "published_plan": {
+    "from": "small",
+    "history_window": 3,
+    "initial": 0,
+    "start_phase": 250
+  },
+  "responses": [
+    [
+      280,
+      "screen/250"
+    ],
+    [
+      1320,
+      "screen/1250"
+    ],
+    [
+      2290,
+      "screen/2250"
+    ]
+  ],
+  "pause_mode": "keep_source_clock_suspend_screen_delivery",
+  "alternatives": [
+    {
+      "screen_phase": 0,
+      "reader_period": 500,
+      "channel": "second"
+    }
+  ]
+}

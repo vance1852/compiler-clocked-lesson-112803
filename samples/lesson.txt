@@ -1,0 +1,6 @@
+clock pad every 250 ms phase 0
+clock screen every 1000 ms phase 250
+signal raw on pad = input mat
+signal viewed on screen = sample hold raw
+signal points on screen = delay(points, 0) + response(viewed)
+on pause freeze screen
