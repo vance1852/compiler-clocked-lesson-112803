@@ -1,0 +1,27 @@
+# 综合演示课段：窗口、下采样、课段、反馈与停留评分
+# 时间单位为虚拟毫秒；# 起为注释
+
+clock pad every 250 ms phase 0
+clock screen every 1000 ms phase 0
+
+# 合成计数垫输入（每 1/4 秒一条）
+signal raw on pad = input mat
+
+# 慢屏幕对快信号做零阶保持
+signal viewed on screen = sample hold raw
+
+# 明示初值的反馈：累计呈现次数
+signal shown on screen = 0 -> shown + 1
+
+# 有限历史窗口：回看最近 3 个屏幕拍，不足处为 unknown
+signal recent on screen = window(viewed, 3)
+
+# 下采样：只在 screen 共同拍取 pad 原值
+signal sampled on screen = raw when screen
+
+# 课段：屏幕时钟在 [1000, 4000) 的分支，带停留评分
+segment drill on screen active 1000:4000
+  signal cue on screen = viewed
+  score dwell cue over 0.5 for 2 ticks
+
+on pause freeze screen
